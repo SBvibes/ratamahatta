@@ -47,21 +47,44 @@
 
 ## Phase 3A — Production Hero Baseline
 
-- [ ] Create HeroSection.tsx
-- [ ] Create RatamahattaHeroScene.tsx
-- [ ] Integrate approved loading screen
-- [ ] Render full-screen canvas
-- [ ] Position copy overlay on left
-- [ ] Position model on right
-- [ ] Preserve grass plane with black fade
-- [ ] Preserve constrained drag inspection
-- [ ] Add mobile layout
-- [ ] Add reduced-motion handling
-- [ ] Add WebGL failure fallback
-- [ ] Run lint
-- [ ] Run build
+- [x] Create HeroSection.tsx
+- [x] Create RatamahattaHeroScene.tsx
+- [x] Integrate approved loading screen
+- [x] Render full-screen canvas
+- [x] Position copy overlay on left
+- [x] Position model on right
+- [x] Preserve grass plane with black fade
+- [x] Preserve constrained drag inspection
+- [x] Add mobile layout
+- [x] Add reduced-motion handling
+- [x] Add WebGL failure fallback
+- [x] Run lint
+- [x] Run build
 - [ ] Capture screenshots
 - [ ] Review before adding enhancements
+
+### Phase 3A Loader Regression Follow-Up
+
+- [x] Confirm production route renders shared LoadingPlaque component
+- [x] Confirm approved plaque asset path responds
+- [x] Fix production scene sizing/readiness reveal path
+- [x] Preserve shared loading components
+- [x] Preserve stable prototype
+- [x] Preserve isolated live-loading preview route
+
+### Phase 3A Hero Baseline Refinement
+
+- [x] Center production loading progress bar
+- [x] Add 1400ms minimum production loading-screen hold
+- [x] Correct hero heading left-edge alignment
+- [x] Add staged hero copy typing reveal
+- [x] Skip typing reveal for reduced-motion users
+- [x] Preserve screen-reader access to complete final copy
+- [x] Avoid additional hero features
+- [x] Replace first custom typewriter hook with adapted local TextType component
+- [x] Omit GSAP cursor dependency
+- [x] Use CSS-only cursor blink
+- [x] Fix title reveal phase advancement to subtitle
 
 ## Phase 3 — Production Hero Implementation
 

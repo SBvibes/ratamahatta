@@ -1,0 +1,92 @@
+.sceneShell {
+  position: absolute;
+  inset: 0;
+  min-height: 100svh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #020402;
+}
+
+.mount {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mount:active {
+  cursor: grabbing;
+}
+
+.groundFade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 73% 67%, rgba(0, 0, 0, 0) 0 16%, rgba(0, 0, 0, 0.44) 38%, rgba(0, 0, 0, 0.94) 76%),
+    linear-gradient(90deg, rgba(2, 4, 2, 0.96) 0%, rgba(2, 4, 2, 0.86) 32%, rgba(2, 4, 2, 0.16) 60%, rgba(2, 4, 2, 0.34) 100%),
+    linear-gradient(180deg, rgba(2, 4, 2, 0.6) 0%, rgba(2, 4, 2, 0) 42%, rgba(2, 4, 2, 0.88) 100%);
+}
+
+.loadingLayer,
+.errorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: #020402;
+}
+
+.centerStack {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-inline: 1.5rem;
+}
+
+.progressSlot {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 2.2rem);
+  width: min(68vw, 920px);
+  transform: translateX(-50%);
+}
+
+.progressSlot > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.errorLayer {
+  color: #d8ddce;
+}
+
+.fallbackMessage {
+  max-width: 34rem;
+  padding: 0 1.5rem;
+  font-family: var(--font-share-tech-mono), monospace;
+  font-size: clamp(0.82rem, 1.7vw, 1rem);
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+  color: #aeb8a2;
+}
+
+@media (max-width: 700px) {
+  .sceneShell {
+    position: relative;
+    min-height: min(64vh, 34rem);
+  }
+
+  .groundFade {
+    background:
+      radial-gradient(circle at 50% 64%, rgba(0, 0, 0, 0) 0 20%, rgba(0, 0, 0, 0.52) 48%, rgba(0, 0, 0, 0.98) 86%),
+      linear-gradient(180deg, rgba(2, 4, 2, 0.66) 0%, rgba(2, 4, 2, 0.02) 44%, rgba(2, 4, 2, 0.95) 100%);
+  }
+
+  .progressSlot {
+    width: min(88vw, 920px);
+  }
+}

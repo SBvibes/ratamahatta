@@ -1,5 +1,5 @@
-import RatamahattaPrototype from "@/components/three/RatamahattaPrototype";
+import HeroSection from "@/components/sections/HeroSection";
 
 export default function Home() {
-  return <RatamahattaPrototype />;
+  return <HeroSection />;
 }

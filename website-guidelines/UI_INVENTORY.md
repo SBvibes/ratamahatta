@@ -19,7 +19,7 @@ STATUS: APPROVED FOR PRODUCTION HERO INTEGRATION
 - Approved handoff: loading UI disappears immediately after the first render-ready frame is available.
 - Debug note: `/loading-live-preview?debugDelay=1` remains development-only for inspecting visible stage spacing.
 - Preservation note: existing isolated preview routes must remain available for future debugging: `/loading-preview`, `/loading-transition-preview`, and `/loading-live-preview`.
-- Production status: production hero integration remains pending.
+- Production status: integrated into the Phase 3A production hero baseline using the approved plaque, current-status line, bottom progress bar, shared LoadingManager, and readiness milestones.
 
 ## 2. Approved Hero Direction
 
@@ -179,3 +179,12 @@ STATUS: DEFERRED UNTIL AFTER BASELINE HERO REVIEW
 - Custom shaders.
 - CRT overlays.
 - Post-processing effects.
+
+## 16. Phase 3A Baseline Implementation Notes
+
+STATUS: IMPLEMENTED FOR BASELINE REVIEW
+
+- Production files: `components/sections/HeroSection.tsx`, `components/sections/HeroSection.module.css`, `components/three/RatamahattaHeroScene.tsx`, `components/three/RatamahattaHeroScene.module.css`, and `components/three/ratamahattaSceneConstants.ts`.
+- Scene ownership remains inside `RatamahattaHeroScene`: renderer, camera, scene, loaders, terrain, character rig, animation mixer, OrbitControls, render loop, fallback signaling, and cleanup.
+- Hero ownership remains inside `HeroSection`: approved factual copy, one CTA, drag hint, scroll cue, fallback note, and responsive overlay layout.
+- Baseline excludes deferred enhancements: navigation, diagnostic panels, texture switching, wireframe controls, cursor parallax, auto-rotation, custom shaders, GSAP, post-processing, and later sections.

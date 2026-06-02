@@ -453,4 +453,47 @@ Defer cursor parallax, auto-rotation, scroll-driven camera choreography, wirefra
 
 ### Approval Status
 
-APPROVED DIRECTION — BASELINE HERO IMPLEMENTATION PENDING
+APPROVED DIRECTION — BASELINE HERO IMPLEMENTED FOR REVIEW
+
+### Phase 3A Implementation Decision
+
+- The production baseline uses the approved `EDITORIAL ASYMMETRIC ARCHIVE VIEWER` direction with a full-screen direct Three.js canvas, sparse left-side archival copy, a large right-weighted Ratamahatta model, muted grass terrain, CSS terrain fade into black, bottom-right drag hint, and bottom-center scroll cue.
+- The scene uses the stable prototype/live-loader logic as reference but remains in new production files so the prototype and isolated loading routes stay available for debugging.
+- No implementation screenshots materially changed the design decision during this pass.
+
+### Phase 3A Loader Regression Fix
+
+- Cause: the production scene shell was absolutely positioned without its own desktop height guarantee, which could leave the Three.js mount measuring as effectively heightless during initialization and prevent a reliable render-ready reveal.
+- Fix: the production scene shell now establishes full viewport height, falls back to `window.innerHeight` during renderer sizing, and fires an explicit `onReady` callback after the first successful render-ready frame.
+- Shared loading components changed: no.
+- Isolated live-loading route status: remained functional.
+- Approved plaque asset status: production route still renders `components/ui/LoadingPlaque.tsx`, which uses `/ui/loading-plaque.webp` with only hidden accessible text.
+- Hero reveal status: readiness now reaches the explicit first-frame callback path before the overlay is removed.
+
+### Phase 3A Baseline Refinement
+
+- Supplied screenshots indicated two material baseline refinements: the production loading progress bar needed bottom-center alignment, and the large `RATAMAHATTA` heading needed optical left-edge correction against the metadata/body column.
+- Production loader refinement: progress bar is centered with `left: 50%` and `translateX(-50%)`; width is restrained at `min(68vw, 920px)` and `min(88vw, 920px)` on mobile.
+- Loading timing refinement: `MINIMUM_LOADING_SCREEN_MS` is `1400` so the approved Quake II-inspired loading composition is perceptible after real readiness without faking individual milestones. Reduced-motion and development debug timing avoid stacking into an excessive hold.
+- Hero copy refinement: metadata, title, subtitle, body, CTA, and hints reveal in a restrained staged sequence; the title is intentionally faster than metadata and the full sequence remains short.
+- Accessibility decision: typed visual fragments are `aria-hidden`; a complete final-text representation is present for assistive technology so screen readers do not receive character-by-character announcements.
+- Screenshots were not available as files in this session, so no new screenshot paths were added.
+
+### Phase 3A TextType Replacement
+
+- The first local `useTypewriter` hook was replaced because the hero reveal needed a clearer component boundary and state machine.
+- React Bits `TextType` was used as the conceptual source reference, but the project implementation is adapted rather than copied blindly.
+- Local component: `components/ui/TextType.tsx` with `components/ui/TextType.module.css`.
+- Removed features not needed for the baseline hero: deletion, reverse mode, looping, rotating text arrays, text-color arrays, IntersectionObserver start behavior, pause duration, and sentence cycling.
+- GSAP cursor blinking was intentionally omitted; the local cursor uses CSS keyframes and disables animation for reduced-motion users.
+- Hero sequencing is explicit in `HeroSection`: metadata, fast title reveal, subtitle, description, controls, complete.
+- Accessibility remains based on hidden complete text plus `aria-hidden` animated visual copy so screen readers do not receive character-by-character announcements.
+- No external source-code attachment was available to save under `website-sections/reference-code/` during this pass.
+
+### Phase 3A Reveal Stall Fix
+
+- Regression shown by supplied screenshots: the reveal completed metadata and title, then stalled before subtitle, description, CTA, scroll cue, and drag hint appeared.
+- Cause: the title phase used a hidden `display: none` animation sentinel with `onAnimationEnd`; because the element was not rendered visually, its animation callback did not fire reliably and `title -> subtitle` did not advance.
+- Fix: `HeroSection` now advances `title -> subtitle` with one cleaned-up `useEffect` timeout using `TITLE_REVEAL_DURATION_MS = 340`.
+- Later phases remain unchanged: `TextType` completion advances subtitle to description and description to controls; a cleaned-up controls timeout advances controls to complete.
+- Screenshot files were not available as attachments in this session, so `hero-reveal-stalled-after-title.png` and `hero-baseline-expected-complete-state.png` still need to be saved manually if needed.

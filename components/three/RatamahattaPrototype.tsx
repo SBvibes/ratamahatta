@@ -12,6 +12,24 @@ type MD2Geometry = THREE.BufferGeometry & {
 const MODEL_URL = "/models/ratamahatta/ratamahatta.md2";
 const SKIN_URL = "/models/ratamahatta/skins/ratamahatta.png";
 const GRASS_URL = "/textures/terrain/grasslight-big.jpg";
+const TERRAIN_SURFACE_Y = -0.01;
+const MODEL_BASE_ROTATION_Y = 0.24;
+const MODEL_FACING_CORRECTION = Math.PI;
+const SHOW_MODEL_BOUNDS = false;
+// Keeps the animated MD2 feet just above the plane during small idle-pose shifts.
+const GROUND_CLEARANCE = 0.015;
+
+function groundModelToFloor(model: THREE.Object3D, floorY: number) {
+  model.updateMatrixWorld(true);
+
+  const boundingBox = new THREE.Box3().setFromObject(model, true);
+  const groundingOffset = floorY - boundingBox.min.y + GROUND_CLEARANCE;
+
+  model.position.y += groundingOffset;
+  model.updateMatrixWorld(true);
+
+  return new THREE.Box3().setFromObject(model, true);
+}
 
 export default function RatamahattaPrototype() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -29,6 +47,7 @@ export default function RatamahattaPrototype() {
     let disposed = false;
     let previousTime = performance.now();
     let mixer: THREE.AnimationMixer | null = null;
+    let boundsHelper: THREE.BoxHelper | null = null;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050505);
@@ -93,6 +112,7 @@ export default function RatamahattaPrototype() {
       const delta = Math.min((time - previousTime) / 1000, 0.05);
       previousTime = time;
       mixer?.update(delta);
+      boundsHelper?.update();
       controls.update();
       renderer.render(scene, camera);
       animationFrame = window.requestAnimationFrame(animate);
@@ -125,7 +145,7 @@ export default function RatamahattaPrototype() {
 
         const character = new THREE.Mesh(geometry, characterMaterial);
         character.scale.setScalar(0.03);
-        character.rotation.y = 0.24;
+        character.rotation.y = MODEL_BASE_ROTATION_Y + MODEL_FACING_CORRECTION;
         character.castShadow = true;
         character.receiveShadow = true;
         character.updateMorphTargets();
@@ -135,13 +155,26 @@ export default function RatamahattaPrototype() {
         if (clips.length > 0) {
           mixer = new THREE.AnimationMixer(character);
           const idleClip = clips.find((clip) => /stand|idle/i.test(clip.name)) ?? clips[0];
-          mixer.clipAction(idleClip).play();
+          const idleAction = mixer.clipAction(idleClip);
+          idleAction.play();
+          mixer.update(0);
+        }
+
+        const groundedBounds = groundModelToFloor(character, TERRAIN_SURFACE_Y);
+        const groundedCenter = groundedBounds.getCenter(new THREE.Vector3());
+        controls.target.copy(groundedCenter);
+        controls.update();
+
+        if (SHOW_MODEL_BOUNDS) {
+          boundsHelper = new THREE.BoxHelper(character, 0xff3333);
+          scene.add(boundsHelper);
         }
 
         grassTexture.colorSpace = THREE.SRGBColorSpace;
         grassTexture.wrapS = THREE.RepeatWrapping;
         grassTexture.wrapT = THREE.RepeatWrapping;
         grassTexture.repeat.set(9, 9);
+        grassTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
         const terrainMaterial = new THREE.MeshStandardMaterial({
           map: grassTexture,
@@ -150,13 +183,17 @@ export default function RatamahattaPrototype() {
         });
         const terrain = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), terrainMaterial);
         terrain.rotation.x = -Math.PI / 2;
-        terrain.position.y = -0.01;
+        terrain.position.y = TERRAIN_SURFACE_Y;
         terrain.receiveShadow = true;
         scene.add(terrain);
 
         cleanup.push(() => {
           mixer?.stopAllAction();
           mixer?.uncacheRoot(character);
+          if (boundsHelper) {
+            scene.remove(boundsHelper);
+            boundsHelper.dispose();
+          }
           geometry.dispose();
           skinTexture.dispose();
           grassTexture.dispose();
@@ -167,6 +204,10 @@ export default function RatamahattaPrototype() {
 
         setIsLoading(false);
       } catch (error) {
+        if (disposed) {
+          return;
+        }
+
         setLoadError(error instanceof Error ? error.message : "Unable to load Ratamahatta assets.");
         setIsLoading(false);
       }

@@ -1,0 +1,69 @@
+.screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #050505;
+}
+
+.mount {
+  position: absolute;
+  inset: 0;
+}
+
+.loadingLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  background: #020202;
+}
+
+.centerStack {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  transform: translateY(-2.4vh);
+}
+
+.progressSlot {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  padding-bottom: clamp(1.9rem, 5.4vh, 3.7rem);
+}
+
+.errorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  background: #020202;
+}
+
+@media (max-width: 640px) {
+  .loadingLayer,
+  .errorLayer {
+    padding: 1.1rem;
+  }
+
+  .centerStack {
+    transform: translateY(-4.5vh);
+  }
+
+  .progressSlot {
+    padding-bottom: 4.8rem;
+  }
+}

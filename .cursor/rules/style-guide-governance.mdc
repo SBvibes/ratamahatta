@@ -1,0 +1,16 @@
+---
+description: Ensures the style guide stays synchronized with implementation
+alwaysApply: true
+---
+
+# Style Guide Governance
+
+`website-guidelines/STYLE_GUIDE.md` is the authoritative global design system.
+
+When implementing a section:
+
+- If a design decision is reusable, document it in `website-guidelines/STYLE_GUIDE.md`.
+- If a decision is section-specific, keep it in the relevant file under `website-sections/`.
+- Never silently diverge from the style guide.
+- If implementation reveals a better reusable pattern, update the style guide and add a changelog entry.
+- Do not overwrite stable prototype code unless the user explicitly asks for a loader-level change.

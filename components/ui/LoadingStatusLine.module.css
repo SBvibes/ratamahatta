@@ -1,0 +1,21 @@
+.status {
+  max-width: min(84vw, 42rem);
+  margin: 1.05rem auto 0;
+  color: rgba(61, 196, 66, 0.82);
+  font-family: var(--font-share-tech-mono), "Courier New", ui-monospace, monospace;
+  font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 480px) {
+  .status {
+    max-width: 82vw;
+    margin-top: 0.78rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+}

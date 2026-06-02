@@ -94,13 +94,14 @@ Integrate the approved loading screen with the real Ratamahatta asset-loading li
 
 - Borrow: centered plaque hierarchy, compact status line beneath the plaque, bottom progress bar placement, muted industrial framing, bright green progress fill.
 - Borrow for live integration: real status updates from model, texture, animation, viewport, and first-frame readiness milestones.
-- Reject: direct screenshot use as website background, extra terminal logs, scanlines, animated fade lifecycle, idle pulse, replay lifecycle, trigger-ready lifecycle, visible percentage labels, byte-level progress claims, and hero integration during this pass.
-- Implementation status: isolated real-loader preview implemented; production hero integration remains pending.
+- Reject: direct screenshot use as website background, extra terminal logs, scanlines, animated fade lifecycle, idle pulse, replay lifecycle, trigger-ready lifecycle, visible percentage labels, byte-level progress claims, fake production delay, and cinematic holds.
+- Implementation status: minimal loading screen approved; PNG/WebP plaque approved; status line approved; bottom progress bar approved; isolated real-loader preview implemented and approved. Production hero integration remains pending.
 - Debug behavior: `/loading-live-preview?debugDelay=1` adds short stage spacing only in development for visual inspection and does not determine readiness.
+- Preservation behavior: existing isolated preview routes must remain available for future debugging: `/loading-preview`, `/loading-transition-preview`, and `/loading-live-preview`.
 
 ### Approval Status
 
-REAL RATAMAHATTA LOADER INTEGRATION IMPLEMENTED ON ISOLATED PREVIEW ROUTE — AWAITING VISUAL REVIEW
+APPROVED — PRODUCTION HERO INTEGRATION PENDING
 
 ## Entry 02 — Quake II Primary Visual References
 
@@ -401,16 +402,13 @@ Hero Reconstruction Screen — interactive 3D model viewport, archive classifica
 
 ### Open Design Decisions
 
-1. **CTA behavior in hero**: Should `[ BEGIN RECONSTRUCTION ]` trigger scroll to next section or trigger an in-hero state change (model loading animation replay)? Needs spec discussion.
-2. **Scroll-camera transition scope**: How far should the hero scroll transition go? Full camera position/rotation change, or just a subtle dolly push? The transition should feel like "moving into the archive" not "leaving the hero."
-3. **Metadata panel location**: Top-left (like an archive header), bottom-left (near copy), or floating near the model viewport? Each placement changes how the user scans the composition.
-4. **Ground plane visibility in hero**: Should the grass plane be visible across the full viewport width, or fade into black at the edges for a more cinematic framed look?
-5. **Model default pose**: Should the hero load with the model in its idle animation pose (as prototype does), or should there be a "frozen" hero stance that transitions to animation after loading?
-6. **Cursor-parallax scope**: Affect camera orbit, model rotation, UI panel position, or a combination? Parallax should feel like the artifact is being examined under a light, not like a gimmick.
-7. **Mobile model interaction**: Simplified drag only (no parallax), or should mobile users get tap-to-rotate increments (45-degree snaps)?
-8. **Scroll cue persistence**: Fade after first scroll, or remain visible at bottom until user leaves hero section?
-9. **Nav bar visibility in hero**: Should the nav bar be visible from hero load, or only appear on scroll? The current hero spec has the model and copy filling the full viewport — the nav bar may compete.
-10. **Diagnostic labels in hero**: The hero-section.md lists status labels, but should they be visible immediately, or only after the loading sequence completes?
+Resolved decisions are captured in `website-sections/2.hero-section.md` and `website-guidelines/HERO_ARCHITECTURE.md`. Remaining open questions for the baseline hero are intentionally narrow:
+
+1. **Fallback image source**: generated prototype screenshot or dedicated fallback asset?
+2. **Scroll cue treatment**: text, minimal mark, or both?
+3. **Drag hint dismissal**: first interaction, timer, or both?
+4. **Reduced-motion idle behavior**: pause on frame 0 or freeze after first render?
+5. **Navigation timing**: nav remains deferred, but later implementation must decide whether it appears on hero load or after scroll.
 
 ### Five Strongest References
 
@@ -443,110 +441,16 @@ Hero Reconstruction Screen — interactive 3D model viewport, archive classifica
 - **Scroll-jacking**: GSAP ScrollTrigger should complement browser scroll, not replace it. Smooth scroll libraries (Lenis) are acceptable but must respect `prefers-reduced-motion`.
 - **Loading progress percentage in hero**: Already rejected in the loading plaque spec. Readiness milestones are more appropriate than byte-level progress claims.
 
-### Final Decision (Pending)
+### Final Decision
 
-No final decision made. This research entry is a reference document for the hero specification phase. The hero will be specified, reviewed, and approved before any implementation begins (per tasks.md and PROJECT_REQUIREMENTS.md).
+The approved hero direction is `EDITORIAL ASYMMETRIC ARCHIVE VIEWER`. This is derived from Concept A, but the implementation must not become a generic split-screen SaaS landing page. The production hero should use a full-screen Three.js canvas with sparse archive copy overlaid on the dark left side, a large interactive Ratamahatta model on the right, the grass plane fading strongly into black, a small bottom-right drag hint, and a minimal bottom-center scroll cue.
 
-Next step: Update tasks.md to mark "Research hero status strip" through "Research scroll cue" as researched, then proceed to specify each hero UI element individually.
+Use one CTA only: `[ INSPECT ARTIFACT ]`. Reject `[ BEGIN RECONSTRUCTION ]` because the approved loading sequence has already reconstructed the artifact before the hero appears.
+
+The first implementation pass should prove composition and core interaction only: idle animation, constrained drag-to-inspect behavior, correct grounding, correct model-facing direction, responsive framing, reduced-motion handling, WebGL fallback, and approved loading-screen integration.
+
+Defer cursor parallax, auto-rotation, scroll-driven camera choreography, wireframe mode, texture switching, diagnostic panels, navigation, geometry-inspection controls, GSAP, custom shaders, CRT overlays, and post-processing until after the baseline hero is reviewed.
 
 ### Approval Status
 
-RESEARCH COMPLETE — AWAITING HERO SPECIFICATION AND APPROVAL
-
----
-
-## Summary of Changes
-
-### Files Modified
-
-- `website-guidelines/UI_RESEARCH_LOG.md` — Added Entry 04: Hero Visual Research
-
-### Directories Created
-
-- `website-sections/inspo-images/hero/` — For future hero reference screenshots
-
-### Reference URLs Added
-
-1. https://bruno-simon.com/
-2. https://stabondar.com/
-3. https://corentinbernadou.com/
-4. https://bilal.show/
-5. https://labs.noomoagency.com/
-6. https://samsy.ninja/
-7. https://outlier.cl/
-8. https://www.sebastien-lempens.com/
-9. https://charactermodel.gallery/
-10. https://lowlidev.com.au/destiny/gear-viewer
-11. https://modelviewer.dev/
-12. https://sketchfab.com/
-13. https://gameuidatabase.com/index.php?scrn=41
-14. https://convert3d.org/view
-15. https://codepen.io/VoXelo/pen/raNYyBQ
-16. https://codepen.io/designfenix/pen/vYVaYWr
-17. https://github.com/google/model-viewer
-18. https://threejs.org/examples/
-19. https://tympanus.net/codrops/2026/04/28/more-than-a-portfolio-building-a-scroll-driven-3d-world-with-something-to-say/
-20. https://bandinopla-unitree.vercel.app/
-21. https://github.com/SRCarlo/ThreeJS_Animation_Scroll
-22. https://dev.to/robinzon100/build-an-award-winning-3d-website-with-scroll-based-animations-nextjs-threejs-gsap-3630
-23. https://threejs-journey.com/lessons/scroll-based-animation
-24. https://step1.dev/gallery/qccuqukXAc-Ns3IxlAgMK
-25. https://cameronbrooks11.github.io/monospace-web-theme/
-26. https://www.awwwards.com/inspiration/3d-mouse-parallax-ad-personal-portfolio
-27. https://contra.com/community/bw8iy4sD-dynamic-web-gl-hero-section-design-with
-28. https://threejs.org/docs/pages/OrbitControls.html
-29. https://modelviewer.dev/examples/stagingandcameras/index.html
-30. https://p5js.org/examples/3d-orbit-control/
-31. https://noomoagency.com/insights/noomo-labs-immersive-3d-website
-
-### Screenshots Captured
-
-None. No screenshots were captured during this research pass. The `website-sections/inspo-images/hero/` directory is created and ready for future reference images.
-
-### Code Changed
-
-No application code was modified.
-
-### Five Strongest References
-
-1. **charactermodel.gallery** — Most directly relevant artifact viewer reference
-2. **corentinbernadou.com** — Best editorial composition reference
-3. **noomoagency.com (Noomo Labs)** — Best production Three.js hero reference
-4. **bruno-simon.com** — Gold standard Three.js portfolio composition
-5. **gameuidatabase.com** — Best character-inspection layout reference
-
-### Most Useful Composition Ideas
-
-- Swiss-editorial split-screen (left copy, right model)
-- Character-model-gallery framing (model centered, sparse periphery labels)
-- Archive dossier panel as left-column overlay
-
-### Most Useful Interaction Ideas
-
-- Constrained orbit + subtle cursor parallax
-- Scroll-triggered camera dolly push (entering the archive)
-- Auto-rotate on idle, stop on first interaction
-
-### Patterns That Should Be Avoided
-
-- Cyberpunk neon aesthetic
-- Full 360° uncontrolled orbit
-- Particle/floating geometry backgrounds
-- Spline exports
-- Tutorial tooltip overlays
-- Heavy post-processing stack
-- Scroll-jacking
-- Loading percentage labels in hero
-
-### Unresolved Design Decisions
-
-1. CTA trigger behavior (scroll vs. in-hero state change)
-2. Scroll-camera transition scope
-3. Metadata panel placement
-4. Ground plane visibility range
-5. Model default hero pose
-6. Cursor-parallax scope
-7. Mobile model interaction pattern
-8. Scroll cue persistence rule
-9. Nav bar visibility in hero
-10. Diagnostic label visibility timing
+APPROVED DIRECTION — BASELINE HERO IMPLEMENTATION PENDING

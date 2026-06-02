@@ -28,22 +28,40 @@
 - [x] Implement standalone CSS loading-plaque motion preview
 - [x] Implement complete static loading-screen preview
 - [x] Implement isolated real Ratamahatta loader integration preview
-- [ ] Review loading-plaque preview
-- [ ] Approve loading-plaque preview for integration
-- [ ] Research hero status strip
-- [ ] Specify hero status strip
+- [x] Review loading-plaque preview
+- [x] Approve loading-plaque preview for integration
+- [x] Research hero status strip
+- [x] Specify hero status strip
 - [ ] Research navigation structure
 - [ ] Specify navigation structure
-- [ ] Research hero copy composition
-- [ ] Specify hero copy composition
-- [ ] Research 3D model viewport treatment
-- [ ] Specify 3D model viewport treatment
-- [ ] Research primary CTA treatment
-- [ ] Specify primary CTA treatment
-- [ ] Research scroll cue
-- [ ] Specify scroll cue
-- [ ] Review all hero UI elements together
-- [ ] Build hero only after UI approval
+- [x] Research hero copy composition
+- [x] Specify hero copy composition
+- [x] Research 3D model viewport treatment
+- [x] Specify 3D model viewport treatment
+- [x] Research primary CTA treatment
+- [x] Specify primary CTA treatment
+- [x] Research scroll cue
+- [x] Specify scroll cue
+- [x] Review all hero UI elements together
+- [x] Build hero only after UI approval
+
+## Phase 3A — Production Hero Baseline
+
+- [ ] Create HeroSection.tsx
+- [ ] Create RatamahattaHeroScene.tsx
+- [ ] Integrate approved loading screen
+- [ ] Render full-screen canvas
+- [ ] Position copy overlay on left
+- [ ] Position model on right
+- [ ] Preserve grass plane with black fade
+- [ ] Preserve constrained drag inspection
+- [ ] Add mobile layout
+- [ ] Add reduced-motion handling
+- [ ] Add WebGL failure fallback
+- [ ] Run lint
+- [ ] Run build
+- [ ] Capture screenshots
+- [ ] Review before adding enhancements
 
 ## Phase 3 — Production Hero Implementation
 

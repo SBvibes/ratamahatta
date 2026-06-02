@@ -38,6 +38,8 @@ The interface must explain the artifact through interaction. Do not rely on larg
 
 Use `website-guidelines/STYLE_GUIDE.md` as the authoritative global design system.
 
+Use `website-guidelines/HERO_ARCHITECTURE.md` as the authoritative architecture reference for the first production hero implementation.
+
 ## 6. Section Index
 
 - [Design Moodboard](../website-sections/0.design-moodboard.md)
@@ -66,6 +68,8 @@ website-sections/
 ```
 
 Preserve `components/three/RatamahattaPrototype.tsx` as the stable loader prototype. Build production hero components separately after UI research and approval.
+
+The first production hero pass should use direct Three.js. The stable prototype and isolated live-loader preview already prove the direct Three.js architecture; do not migrate the hero to React Three Fiber during the hero-composition milestone.
 
 ## 8. Narrative Requirements
 

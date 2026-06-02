@@ -72,14 +72,17 @@ Motion should feel controlled and diagnostic. Respect reduced-motion preferences
 
 ## Loading Plaque Rules
 
-- The minimal loading plaque is a reusable industrial UI primitive.
-- Use the approved transparent plaque image for visible rendering rather than recreating the irregular low-resolution metal treatment in CSS.
+- The minimal loading screen is visually approved for production integration.
+- The PNG/WebP plaque asset is approved; use the approved transparent plaque image for visible rendering rather than recreating the irregular low-resolution metal treatment in CSS.
 - The visible `LOADING` text is baked into the approved plaque image. Keep hidden accessible loading text in HTML.
+- The compact status line beneath the plaque is approved.
+- The bottom progress bar is approved.
 - Keep loading states minimal and fast. The intended philosophy is five seconds or less, with no fake delay added for theatrical effect.
 - The complete static loading-screen preview contains one centered plaque, one compact current-status line, and one bottom progress bar.
 - The loading screen should feel direct and functional rather than cinematic.
 - Fade lifecycle, idle pulse, replay lifecycle, and trigger-ready lifecycle were rejected as unnecessary for the static preview.
-- Real-loader integration is implemented only on the isolated `/loading-live-preview` route. Production hero integration remains pending.
+- Isolated real-loader integration is complete on `/loading-live-preview`. Production hero integration remains pending.
+- Existing isolated preview routes must remain available for future debugging: `/loading-preview`, `/loading-transition-preview`, and `/loading-live-preview`.
 - The live preview uses a shared `THREE.LoadingManager` and real readiness milestones rather than byte-level network progress.
 - The progress bar represents artifact-reconstruction readiness, not raw download percentage.
 - The loading UI disappears immediately after the first render-ready frame is available; do not add cinematic holds or fake delays.
@@ -103,3 +106,4 @@ All controls must be keyboard accessible, visibly focusable, and readable agains
 - Added loading-plaque motion lifecycle rules and preview-only status for enter, idle, exit, and reduced-motion behavior.
 - Replaced CSS plaque recreation with the approved transparent plaque asset, documented the static loading-screen composition, and rejected unnecessary loading motion before real loader integration.
 - Added isolated real Ratamahatta loader integration rules for shared LoadingManager usage, milestone readiness progress, render-ready removal, and development-only debug delay.
+- Marked the minimal loading screen, PNG/WebP plaque, status line, bottom progress bar, and isolated real-loader integration as visually approved. Production hero integration remains pending.
